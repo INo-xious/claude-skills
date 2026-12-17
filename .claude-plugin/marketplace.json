@@ -1,0 +1,12 @@
+{
+  "name": "claude-skills",
+  "owner": { "name": "INo-xious" },
+  "description": "Personal Claude Code skills and hooks for development work.",
+  "plugins": [
+    {
+      "name": "devkit",
+      "source": "./",
+      "description": "Development skills (alignment, verification, review, writing and design taste) plus hooks that keep diffs small."
+    }
+  ]
+}

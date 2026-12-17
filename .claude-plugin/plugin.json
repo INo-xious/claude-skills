@@ -1,0 +1,7 @@
+{
+  "name": "devkit",
+  "version": "0.1.0",
+  "description": "Development skills (alignment, verification, review, writing and design taste) plus hooks that keep diffs small.",
+  "author": { "name": "INo-xious" },
+  "license": "MIT"
+}
