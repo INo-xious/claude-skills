@@ -36,7 +36,9 @@ Skills are namespaced, for example `/devkit:grill-me`. Skills marked *manual* on
 | Improve | `correct` (manual) | Turn repeated agent mistakes into enforced checks |
 | Improve | `reflect` (manual) | Turn lessons from a session into skill edits |
 | Session | `handoff` (manual) | Compact the conversation into a handoff document |
+| Git | `prune-branches` (manual) | Sort local branches and worktrees, delete only what you approve |
 | Meta | `writing-for-agents` | Guidance for writing skills and CLAUDE.md |
+| Meta | `claude-setup` (manual) | Diagnose a session problem and fix it at the right layer (CLAUDE.md, check, hook, default), per Anthropic's best practices |
 | Meta | `rule-rewriter` | Audit rule files written for older models |
 
 ## Hooks
@@ -45,7 +47,8 @@ Skills are namespaced, for example `/devkit:grill-me`. Skills marked *manual* on
 |---|---|---|
 | `no-rewrite.sh` | PreToolUse (Write) | Denies overwriting a git-tracked file over 30 lines; Claude is told to use Edit. A prompt containing "rewrite" lifts the block until your next prompt. |
 | `diff-budget.sh` | Stop | If the session changed more than 300 lines (lockfiles excluded) or added more than 1 test file, Claude must trim the diff or explain the size before finishing. Once explained, it only triggers again if the diff grows by another full budget. |
-| `session-start.sh` | SessionStart | Records the repo state at session start, so changes you'd already made aren't counted. |
+| `branch-hygiene.sh` | Stop | Finds branches created during the session that aren't checked out. Claude deletes the ones with no commits of their own (`git branch -d`) and names the ones with unmerged work in its reply. Each branch is raised once. |
+| `session-start.sh` | SessionStart | Records the repo state and branch list at session start, so earlier changes and branches aren't counted. |
 | `prompt-flag.sh` | UserPromptSubmit | Detects "rewrite" in your prompt for `no-rewrite.sh`. |
 
 Tune with environment variables (for example in `~/.claude/settings.json` under `env`): `DEVKIT_REWRITE_MIN_LINES`, `DEVKIT_DIFF_MAX_LINES`, `DEVKIT_MAX_NEW_TEST_FILES`. The hooks need `bash`, `git` and `jq`.

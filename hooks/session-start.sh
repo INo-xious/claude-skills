@@ -12,4 +12,6 @@ BASE=$(git -C "$ROOT" stash create 2>/dev/null)
 printf '%s\n' "$BASE" > "$STATE_DIR/base"
 printf '%s\n' "$ROOT" > "$STATE_DIR/root"
 git -C "$ROOT" ls-files --others --exclude-standard > "$STATE_DIR/untracked"
+git -C "$ROOT" for-each-ref --format='%(refname:short)' refs/heads > "$STATE_DIR/branches"
+git -C "$ROOT" rev-parse HEAD > "$STATE_DIR/start-commit"
 exit 0

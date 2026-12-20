@@ -30,6 +30,10 @@ License: [`licenses/gstack.LICENSE`](licenses/gstack.LICENSE)
 
 `unslop` uses the guide's categories as a reference; its wording is original.
 
+## Anthropic: Claude Code best practices
+
+`claude-setup` is based on https://code.claude.com/docs/en/best-practices, rewritten as a procedure.
+
 ## Original
 
 `project-bootstrap`, the hooks, and `rule-rewriter` are original to this repo.

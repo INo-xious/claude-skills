@@ -12,7 +12,7 @@ Give every session in this repo the context it would otherwise guess. Everything
 
 - **Commands:** from `package.json` scripts, `Makefile`, `justfile`, `pyproject.toml`, `Cargo.toml`, CI workflows and the README. CI shows what actually gates a merge.
 - **Toolchain:** language and runtime versions (`.nvmrc`, `.tool-versions`, lockfiles), package manager.
-- **Layout:** top-level directories and what lives in each; entry points.
+- **Misleading code:** legacy patterns new code must not copy, directories that look unused but aren't.
 - **Conventions:** formatter and linter config, test file location and naming, how existing tests are sized, commit message style from `git log`.
 - **Pitfalls:** generated files not to edit, env vars needed, services that must be running, slow or flaky commands.
 
@@ -35,9 +35,6 @@ If CLAUDE.md exists, read it, keep what's still correct, and change only what's 
 - Test: `...`  (single file: `...`)
 - Lint / typecheck: `...`
 
-## Layout
-- `src/...`: ...
-
 ## Conventions
 - ...
 
@@ -45,7 +42,7 @@ If CLAUDE.md exists, read it, keep what's still correct, and change only what's 
 - ...
 ```
 
-Don't add general coding advice; the user's global CLAUDE.md covers that. Don't add a section with nothing specific to say.
+For each line, ask: could Claude find this by reading the code, and would it actually look? If both answers are yes, leave it out. That rules out architecture and file-layout descriptions. Don't add general coding advice; the user's global CLAUDE.md covers that. Don't add a section with nothing specific to say. Rules that apply to one area go in `.claude/rules/<name>.md` with a `paths:` filter instead.
 
 ## 4. Report
 
