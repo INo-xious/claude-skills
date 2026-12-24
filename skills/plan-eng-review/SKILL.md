@@ -1,6 +1,6 @@
 ---
 name: plan-eng-review
-description: "Review an implementation plan before code is written: scope, architecture, failure modes, and a minimal test plan. Use when the user asks to review a plan, check a design before building, or after plan mode produces plan.md for a non-trivial change."
+description: "Review an implementation plan before code is written: scope, architecture, failure modes, and a minimal test plan. Use when the user asks to review a plan or check a design before building."
 ---
 
 # Plan engineering review

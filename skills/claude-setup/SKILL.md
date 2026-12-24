@@ -25,6 +25,7 @@ Ask the user what went wrong if they haven't said, then match it to one row. Don
 | Said it was done and it wasn't | Nothing runnable that returns pass or fail | 3 |
 | Did something that must never happen, or skipped a step that must always happen | A prompt or CLAUDE.md line can't guarantee it | 4 |
 | Right result, but too slow, too many tokens or too many permission prompts | A default doesn't fit this work | 5 |
+| Replies are clipped or hard to read | A blanket brevity or style rule, followed literally | 2 |
 | About to run without anyone watching | Needs a definition of done, a check, limits and a sign-off | 6 |
 
 ## 2. Tell Claude what it can't see
@@ -37,9 +38,9 @@ What belongs:
 - decisions that live outside the repo: which helper the team chose, how deploys work, what needs review;
 - anything the user has corrected twice.
 
-What to cut: architecture and file-layout descriptions, general coding advice, "think hard" or "be thorough", "keep going until done", and IMPORTANT or capitals added for emphasis. If a line is ignored, the file is too long or the rule belongs in a hook.
+What to cut: architecture and file-layout descriptions, general coding advice, "think hard" or "be thorough", "keep going until done", and IMPORTANT or capitals added for emphasis. Also cut blanket style rules such as "sacrifice grammar for concision", "drop articles" or a bare "be concise": Opus 5.6 is already concise and follows them literally, which makes replies hard to read. A style rule limited to one kind of text, such as commit messages, is fine. If a line is ignored, the file is too long or the rule belongs in a hook.
 
-Move rules that apply to one area into `.claude/rules/<name>.md` with a `paths:` filter. Move procedures (release, incident runbook) into a skill in `.claude/skills/`, manual-only if it has side effects. Personal preferences go in `CLAUDE.local.md`, gitignored. If there's no CLAUDE.md, run `project-bootstrap`. Suggest the user check the result with `/context all` and `/doctor prompt-audit`.
+Move rules that apply to one area into `.claude/rules/<name>.md` with a `paths:` filter. Move procedures (release, incident runbook) into a skill in `.claude/skills/`, manual-only if it has side effects. Personal preferences go in `CLAUDE.local.md`, gitignored. If there's no CLAUDE.md, run `project-bootstrap`. Suggest the user check the result with `/context all`. To find rules and skills written for older models, use `/claude-api prompt-audit`, and run it again after each model release.
 
 For a task Claude keeps getting wrong, suggest the user ask Claude to interview them into a `SPEC.md` (the `grill-me` skill), then build from it in a fresh session.
 
@@ -75,7 +76,7 @@ Prove each new hook or rule: ask for the forbidden action in a test and show it 
 
 Ask the user to run `/usage` first; it shows where tokens went by skill, subagent, plugin and MCP server. Then:
 - **Long or mixed sessions:** `/clear` between unrelated tasks; `/compact <what to keep>` when continuing. Background work (`/loop`, `/goal`, subagents) keeps spending while idle.
-- **Effort:** `medium` is the default and fits scoped feature work. `/effort high` or `xhigh` for bugs in unfamiliar code, flaky tests and schema changes. `low` for quick back-and-forth. `max` only for hard problems worked on alone. `ultrathink` for one hard question inside routine work.
+- **Effort:** on Opus 5.6, start at `medium`, the default, and try `low` for routine work. Don't carry over a setting tuned for an earlier model. `/effort high` or `xhigh` for bugs in unfamiliar code, flaky tests and schema changes. `max` only for hard problems worked on alone. `ultrathink` for one hard question inside routine work.
 - **Subagents:** they buy parallelism, isolation of noisy output, and an independent reviewer, not a smarter answer. Use `model: haiku` for simple subagent jobs and ask for short summaries.
 - **Permission prompts:** in auto mode, routine actions the classifier keeps blocking go in `autoMode.allow` in `~/.claude/settings.json` (never project settings), keeping `"$defaults"` in every list. In manual mode, `/fewer-permission-prompts` builds an allowlist from past sessions.
 - **MCP servers** add context even when unused; disable the ones this project doesn't need.

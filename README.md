@@ -15,31 +15,29 @@ For local development, add the checkout instead: `/plugin marketplace add /path/
 
 ## Skills
 
+Written for Claude Opus 5.6. To check them against a later model, run `/claude-api prompt-audit` in this repo.
+
 Skills are namespaced, for example `/devkit:grill-me`. Skills marked *manual* only run when you type them.
 
 | Stage | Skill | What it does |
 |---|---|---|
-| Align | `grill-me` (manual), `grilling` | Interview you about a plan, one question at a time, until every branch is decided |
+| Align | `grill-me` | Interview you about a plan, in rounds of questions with recommended answers, until every decision is made |
 | Align | `plan-eng-review` | Review a plan before coding: scope, architecture, failure modes, a minimal test plan |
 | Context | `project-bootstrap` (manual) | Write a project's CLAUDE.md from verified commands and conventions |
-| Context | `why` | Explain why code is the way it is, from commits and PRs |
-| Build | `tdd` (manual) | Red-green loop at agreed seams |
+| Build | `tdd` (manual) | Test-first loop with few tests, at boundaries you agree |
 | Build | `diagnosing-bugs` | Disciplined loop for hard bugs and performance regressions |
 | Build | `prototype` | Throwaway prototype to answer a design question |
 | Build | `arena` (manual) | Parallel attempts at a hard task, judged and merged |
 | Verify | `verify-setup` | Create or maintain a project-local `verify` skill that drives the real app |
 | Verify | `blast-radius` | Find what a change breaks outside its diff, and prove the safety fact |
-| Review | `code-review` | Review against the repo's standards and the spec |
+| Review | `code-review` | Check a change against its spec and the repo's documented standards |
 | Ship | `pr` | PR body shape |
 | Write | `unslop` | Remove the signs of AI writing |
 | Design | `taste` | Avoid the signs of AI design; deliberate type, color and layout |
 | Improve | `correct` (manual) | Turn repeated agent mistakes into enforced checks |
 | Improve | `reflect` (manual) | Turn lessons from a session into skill edits |
-| Session | `handoff` (manual) | Compact the conversation into a handoff document |
 | Git | `prune-branches` (manual) | Sort local branches and worktrees, delete only what you approve |
-| Meta | `writing-for-agents` | Guidance for writing skills and CLAUDE.md |
 | Meta | `claude-setup` (manual) | Diagnose a session problem and fix it at the right layer (CLAUDE.md, check, hook, default), per Anthropic's best practices |
-| Meta | `rule-rewriter` | Audit rule files written for older models |
 
 ## Hooks
 

@@ -4,15 +4,13 @@ All upstream sources below are MIT-licensed. Their license texts are in [`licens
 
 ## Matt Pocock: mattpocock/skills (v1.3.1)
 
-Copied with small changes: `grill-me`, `grilling`, `tdd`, `diagnosing-bugs`, `prototype`, `code-review`, `pr`, `handoff`, `writing-for-agents`.
-
-Changes: removed `agents/openai.yaml` files; `tdd` is manual-only and no longer calls `codebase-design`; `code-review` no longer points to `setup-matt-pocock-skills`; `grill-me` calls `devkit:grilling`.
+Adapted and shortened: `grill-me` (from `grill-me` and `grilling`), `tdd`, `diagnosing-bugs`, `code-review`, `pr`. Copied with small changes: `prototype`.
 
 License: [`licenses/mattpocock-skills.LICENSE`](licenses/mattpocock-skills.LICENSE)
 
 ## Lauren Tan: pstack (via michael-denyer/pstack-claude)
 
-Adapted and rewritten: `why`, `blast-radius`, `correct`, `reflect`, `arena`, `verify-setup` (from `create-verification-skill` and `maintain-verification-skill`), `unslop`. Ideas from `architect` appear in `plan-eng-review`.
+Adapted and rewritten: `blast-radius`, `correct`, `reflect`, `arena`, `verify-setup` (from `create-verification-skill` and `maintain-verification-skill`), `unslop`. Ideas from `architect` appear in `plan-eng-review`.
 
 License: [`licenses/pstack.LICENSE`](licenses/pstack.LICENSE)
 
@@ -36,4 +34,4 @@ License: [`licenses/gstack.LICENSE`](licenses/gstack.LICENSE)
 
 ## Original
 
-`project-bootstrap`, the hooks, and `rule-rewriter` are original to this repo.
+`project-bootstrap`, `prune-branches` and the hooks are original to this repo.

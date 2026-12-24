@@ -18,6 +18,17 @@ Write these down in a few lines before touching CSS:
 
 ## 2. Signs of AI design to avoid
 
+**Claude's own fallbacks**
+
+Asked for a page with no direction, recent Claude models reach for these. Use one only when the brief calls for it:
+- Cream or off-white background with a serif display face and a terracotta or amber accent.
+- One italic accent word in a headline.
+- Numbered "01 / 02 / 03" section labels.
+- Small monospace labels above headings.
+- Pill-shaped buttons and tags everywhere.
+
+Avoiding one default tends to produce another. If the first result leans on a new one, name it and change it too.
+
 **Color**
 - Purple, violet or indigo-to-blue gradients as the default accent or background.
 - Gradient text on headings.
@@ -55,7 +66,11 @@ Write these down in a few lines before touching CSS:
 - **Quiet interaction:** clear hover, focus-visible and pressed states; short transitions; respect `prefers-reduced-motion`. Motion only where it explains a change.
 - **Density that fits the use:** compact tables and toolbars for tools, more air for pages read once.
 
-## 4. Check it on screen
+## 4. Polish
+
+Opus 5.6 keeps visual work simple unless asked for more. For a page people will judge by its look, such as a landing page, do a second pass once the structure is right: refine type, spacing, imagery and states. A tool or internal screen usually doesn't need it.
+
+## 5. Check it on screen
 
 Render it and look. Take screenshots at desktop (about 1440 px), tablet (about 768 px) and mobile (about 390 px) widths, using the browser tools or the project's `verify` skill. Check:
 
